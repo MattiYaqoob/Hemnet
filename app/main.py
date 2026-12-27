@@ -2,8 +2,8 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.core.config import settings
 from app.api.router import api_router
+from app.core.config import settings
 
 
 @asynccontextmanager
@@ -22,9 +22,7 @@ def create_application() -> FastAPI:
         docs_url="/docs",
         redoc_url="/redoc",
     )
-
     application.include_router(api_router)
-
     return application
 
 
