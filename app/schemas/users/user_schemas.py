@@ -10,7 +10,7 @@ class UserCreate(BaseModel):
     last_name: str = Field(min_length=5, max_length=15)
     email: EmailStr
     date_of_birth: date | None = None
-    password: bytes
+    password: str
 
 
 class UserResponse(BaseModel):
