@@ -6,8 +6,8 @@ from pydantic import BaseModel, EmailStr, Field
 
 
 class UserCreate(BaseModel):
-    first_name: str = Field(min_length=5, max_length=15)
-    last_name: str = Field(min_length=5, max_length=15)
+    first_name: str = Field(min_length=1, max_length=15)
+    last_name: str = Field(min_length=1, max_length=15)
     email: EmailStr
     date_of_birth: date | None = None
     password: str

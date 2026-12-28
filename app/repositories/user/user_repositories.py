@@ -25,7 +25,7 @@ def create_user(first_name, last_name, email, date_of_birth, password_hash):
         with conn:
             with conn.cursor(cursor_factory=RealDictCursor) as cursor:
                 cursor.execute(
-                    """INSERT INTO users (first_name, last_name, email, date_of_birth, password_hash)
+                    """INSERT INTO users(first_name, last_name, email, date_of_birth, password_hash)
                     VALUES (%s, %s, %s, %s, %s)
                     RETURNING user_id, role_id, first_name, last_name, email, date_of_birth, created_at"""
                     ,(
@@ -36,3 +36,7 @@ def create_user(first_name, last_name, email, date_of_birth, password_hash):
         return user
     finally:
         conn.close()
+
+
+
+

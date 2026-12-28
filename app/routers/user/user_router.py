@@ -15,3 +15,6 @@ def create_user_endpoint(data: UserCreate):
             status_code=status.HTTP_409_CONFLICT,
             detail="Email already exists",
         )
+
+
+
