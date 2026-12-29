@@ -39,4 +39,14 @@ def create_user(first_name, last_name, email, date_of_birth, password_hash):
 
 
 
+def get_user_by_id(user_id: int):
+    conn = get_connection()
+    try:
+        with conn:
+            with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+                cursor.execute("SELECT * FROM users where user_id = %s",(user_id,))
+                user = cursor.fetchone()
+        return user
+    finally:
+        conn.close()
 
