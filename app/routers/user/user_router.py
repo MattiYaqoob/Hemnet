@@ -1,7 +1,9 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
+from websockets import auth
 
 from app.schemas.users.user_schemas import UserCreate, UserResponse
-from app.services.user.user_services import EmailAlreadyExists, register_user  
+from app.services.user.user_services import EmailAlreadyExists, register_user
+from app.dependencies.auth import get_current_user
 
 router = APIRouter(prefix="/users", tags=["users"])
 
@@ -17,4 +19,6 @@ def create_user_endpoint(data: UserCreate):
         )
 
 
-
+@router.get("/me", response_model=UserResponse, status_code=status.HTTP_200_OK)
+def read_me(current_user: dict = Depends(get_current_user)):
+    return current_user
