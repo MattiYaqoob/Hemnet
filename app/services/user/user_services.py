@@ -18,4 +18,4 @@ def register_user(data: UserCreate):
    password_hash = hash_password(data.password)
    return create_user(first_name=data.first_name, last_name=data.last_name, 
                       email=data.email, date_of_birth=data.date_of_birth, password_hash=password_hash)
-   
+
