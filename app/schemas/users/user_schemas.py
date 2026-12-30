@@ -21,3 +21,6 @@ class UserResponse(BaseModel):
     email: EmailStr
     date_of_birth: date | None = None
     created_at: datetime
+
+class UserRoleUpdate(BaseModel):
+    role_id: int = Field(ge=1, le=3)
