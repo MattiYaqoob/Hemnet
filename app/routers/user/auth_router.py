@@ -7,7 +7,7 @@ from app.services.user.auth_services import InvalidCredentials, login_user
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 
-@router.post("/login", response_model=TokenResponse, status_code=status.HTTP_200_OK)
+@router.post("/login", response_model=TokenResponse, )
 def login_endpoint(data: LoginRequest):
     try:
         return login_user(data)
